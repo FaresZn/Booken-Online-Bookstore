@@ -1,0 +1,144 @@
+{
+  "books": [
+    {
+      "id": 1,
+      "title": "Sahartou Menhou Layali",
+      "author": "Ali Dou3aji",
+      "price": 80.00,
+      "image": "./assets/images/book-1.png",
+      "category": "featured",
+      "badge": "New",
+      "rating": 5
+    },
+    {
+      "id": 2,
+      "title": "About The First Night",
+      "author": "Jane Smith",
+      "price": 19.00,
+      "image": "./assets/images/book-2.png",
+      "category": "featured",
+      "badge": null,
+      "rating": 5
+    },
+    {
+      "id": 3,
+      "title": "Open The Sky",
+      "author": "Mike Johnson",
+      "price": 80.00,
+      "image": "./assets/images/book-3.png",
+      "category": "featured",
+      "badge": null,
+      "rating": 5
+    },
+    {
+      "id": 4,
+      "title": "Book Hard Cover",
+      "author": "Sarah Williams",
+      "price": 55.00,
+      "image": "./assets/images/book-4.png",
+      "category": "featured",
+      "badge": null,
+      "rating": 5
+    },
+    {
+      "id": 5,
+      "title": "The Big Book Of Science",
+      "author": "Dr. Robert Brown",
+      "price": 100.00,
+      "image": "./assets/images/book-5.png",
+      "category": "featured",
+      "badge": null,
+      "rating": 5
+    },
+    {
+      "id": 6,
+      "title": "By The Air",
+      "author": "Emily Davis",
+      "price": 89.00,
+      "image": "./assets/images/book-6.png",
+      "category": "featured",
+      "badge": null,
+      "rating": 5
+    },
+    {
+      "id": 7,
+      "title": "Murdering Last Year",
+      "author": "Thomas Wilson",
+      "price": 34.00,
+      "image": "./assets/images/book-7.png",
+      "category": "featured",
+      "badge": null,
+      "rating": 5
+    },
+    {
+      "id": 8,
+      "title": "Stay Healthy",
+      "author": "Dr. Lisa Martinez",
+      "price": 67.00,
+      "image": "./assets/images/book-8.png",
+      "category": "featured",
+      "badge": null,
+      "rating": 5
+    },
+    {
+      "id": 9,
+      "title": "Self Care",
+      "author": "Maria Garcia",
+      "price": 34.00,
+      "image": "./assets/images/book-9.png",
+      "category": "sell",
+      "badge": null,
+      "rating": 5
+    },
+    {
+      "id": 10,
+      "title": "Welcome to Space",
+      "author": "Dr. Neil Anderson",
+      "price": 150.00,
+      "image": "./assets/images/book-10.png",
+      "category": "new",
+      "badge": null,
+      "rating": 5
+    },
+    {
+      "id": 11,
+      "title": "Monsoon",
+      "author": "Rajesh Kumar",
+      "price": 23.00,
+      "image": "./assets/images/book-11.png",
+      "category": "sell",
+      "badge": null,
+      "rating": 5
+    },
+    {
+      "id": 12,
+      "title": "Every Thing You Ever",
+      "author": "Patricia Taylor",
+      "price": 57.00,
+      "image": "./assets/images/book-12.png",
+      "category": "featured",
+      "badge": null,
+      "rating": 5
+    },
+    {
+      "id": 13,
+      "title": "Graphic Design School",
+      "author": "Design Masters",
+      "price": 120.00,
+      "image": "./assets/images/book-13.png",
+      "category": "new",
+      "badge": null,
+      "rating": 5
+    },
+    {
+      "id": 14,
+      "title": "Capitalist Realism",
+      "author": "Mark Fisher",
+      "price": 70.00,
+      "image": "./assets/images/book-15.jpg",
+      "category": "new",
+      "badge": null,
+      "rating": 5
+    }
+  ]
+}

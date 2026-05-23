@@ -1266,4 +1266,17 @@ body {
     padding: 15px;
   }
 
+    /* Style pour le badge "Viewed" en haut de la carte */
+  .card-badge.viewed {
+    background-color: #555555; /* Gris pour indiquer un historique */
+    color: white;
+    left: auto;
+    right: 15px; /* Placé à droite pour ne pas cacher le badge existant (ex: Sale, New) */
+  }
+
+  /* Optionnel : Rendre la carte légèrement plus discrète si déjà vue */
+  .product-card.is-viewed .img-cover {
+    filter: grayscale(20%);
+  }
+
 }

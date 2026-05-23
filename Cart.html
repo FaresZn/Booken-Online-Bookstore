@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Cart - Booken</title>
+  
+  <link rel="stylesheet" href="./assets/css/style.css">
+  
+  <style>
+    .cart-page-section { padding-block: 120px 60px; }
+    
+    .cart-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      margin-top: 30px;
+    }
+    
+    @media (min-width: 992px) {
+      .cart-layout { 
+        grid-template-columns: 2fr 1fr; 
+        align-items: start; 
+      }
+    }
+    
+    /* Transparent backgrounds to respect your main dark theme */
+    .cart-table-card {
+      background: transparent;
+      padding: 10px;
+    }
+    
+    .summary-card {
+      background: transparent;
+      padding: 30px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    /* Cart Item Layout */
+    .page-cart-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+      padding-block: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .page-cart-item:last-child { border-bottom: none; }
+    .page-cart-item img { border-radius: 8px; object-fit: cover; }
+    
+    .item-info { flex-grow: 1; min-width: 200px; }
+    
+    /* Clean white typography for core details */
+    .item-title { 
+      font-size: 18px; 
+      color: #ffffff; 
+      font-weight: 600; 
+      margin-bottom: 5px; 
+    }
+    
+    .item-price { 
+      color: var(--imperial-red); 
+      font-weight: 600; 
+      font-size: 16px; 
+    }
+    
+    /* Quantity adjustment styling with explicit borders and legible counts */
+    .qty-wrapper { 
+      display: flex; 
+      align-items: center; 
+      border: 1px solid rgba(255, 255, 255, 0.2); 
+      border-radius: 6px; 
+      overflow: hidden; 
+      background: rgba(255, 255, 255, 0.05);
+    }
+    
+    .qty-btn { 
+      padding: 6px 14px; 
+      background: rgba(255, 255, 255, 0.1); 
+      color: #ffffff;
+      border: none; 
+      cursor: pointer; 
+      font-size: 16px; 
+      font-weight: bold; 
+      transition: background 0.2s;
+    }
+    
+    .qty-btn:hover { background: rgba(255, 255, 255, 0.2); }
+    .qty-val { padding: 0 16px; font-weight: 500; color: #ffffff; }
+    
+    /* Interactive delete icon */
+    .remove-btn { 
+      background: rgba(255, 68, 68, 0.1); 
+      color: #ff4444; 
+      border: none; 
+      padding: 10px; 
+      border-radius: 6px; 
+      cursor: pointer; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      transition: 0.2s; 
+    }
+    
+    .remove-btn:hover { 
+      background: #ff4444; 
+      color: white; 
+    }
+    
+    /* Order Summary specific white text styles */
+    .summary-title { 
+      font-size: 22px; 
+      font-weight: 700;
+      color: #ffffff; 
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1); 
+      padding-bottom: 15px; 
+      margin-bottom: 20px; 
+    }
+    
+    .summary-row { 
+      display: flex; 
+      justify-content: space-between; 
+      margin-bottom: 15px; 
+      font-size: 16px; 
+      color: #ffffff; 
+    }
+    
+    .summary-row span { color: #ffffff; }
+    
+    /* Modern badge aesthetic for free shipping */
+    .summary-row .shipping-free {
+      color: #10b981 !important;
+      background-color: rgba(16, 185, 129, 0.15);
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    
+    .summary-row.total { 
+      font-size: 20px; 
+      font-weight: 700; 
+      color: #ffffff; 
+      border-top: 1px solid rgba(255, 255, 255, 0.15); 
+      padding-top: 15px; 
+      margin-top: 15px; 
+    }
+    
+    .summary-row.total span:last-child { color: var(--imperial-red); }
+    
+    .btn-checkout { 
+      width: 100%; 
+      justify-content: center; 
+      margin-top: 20px; 
+      font-weight: 600; 
+    }
+    
+    .back-to-shop { 
+      display: inline-flex; 
+      align-items: center; 
+      gap: 8px; 
+      color: #ffffff; 
+      font-weight: 500; 
+      margin-bottom: 20px; 
+      transition: color 0.2s; 
+    }
+    
+    .back-to-shop:hover { color: var(--imperial-red); }
+  </style>
+
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+</head>
+<body id="top">
+
+  <main>
+    <article>
+      <section class="section cart-page-section">
+        <div class="container">
+          
+          <a href="./index.html" class="back-to-shop">
+            <ion-icon name="arrow-back-outline"></ion-icon> Back to Shop
+          </a>
+
+          <h1 class="h1 section-title" style="text-align: left; margin-bottom: 10px; color: #ffffff;">Your Cart</h1>
+          <p class="section-subtitle" style="text-align: left; color: rgba(255, 255, 255, 0.7);">Manage your items before checking out</p>
+
+          <div class="cart-layout">
+            
+            <div class="cart-table-card">
+              <ul id="page-cart-container">
+                </ul>
+            </div>
+
+            <div class="summary-card">
+              <h3 class="summary-title">Order Summary</h3>
+              
+              <div class="summary-row">
+                <span>Items (<span id="summary-items-count">0</span>)</span>
+                <span id="summary-subtotal">0.000 TND</span>
+              </div>
+              
+              <div class="summary-row">
+                <span>Shipping</span>
+                <span class="shipping-free">Free</span>
+              </div>
+              
+              <div class="summary-row total">
+                <span>Total</span>
+                <span id="summary-total-price">0.000 TND</span>
+              </div>
+
+              <button class="btn btn-primary btn-checkout" id="page-checkout-button">
+                Proceed to Payment
+                <ion-icon name="card-outline"></ion-icon>
+              </button>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <script src="./assets/js/cart-page.js"></script>
+</body>
+</html>
